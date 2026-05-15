@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jessica</title>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("jessica.jpg") center center no-repeat;
+    background-size: 70%;
+    background-color: black;
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: rgba(0, 0, 0, 0.62);
+    padding: 40px;
+    border-radius: 25px;
+    width: 78%;
+    max-width: 900px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 35px rgba(255,255,255,0.25);
+    animation: fadeIn 2s ease;
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 58px;
+    letter-spacing: 9px;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+    margin-bottom: 25px;
+    font-style: italic;
+    color: #f5d76e;
+  }
+
+  .poem {
+    font-size: 22px;
+    line-height: 1.8;
+    white-space: pre-line;
+  }
+
+  .letter {
+    font-weight: bold;
+    font-size: 34px;
+    color: gold;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(25px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+  <h1>JESSICA</h1>
+
+  <div class="subtitle">For someone stronger than she knows</div>
+
+  <div class="poem">
+<span class="letter">J</span>ust because life gets heavy does not mean you were made to break
+<span class="letter">E</span>ven through silent battles, your kindness still finds a way to shine
+<span class="letter">S</span>tronger than you think, braver than you feel, and more loved than you realize
+<span class="letter">S</span>ometimes the softest hearts carry the hardest storms with quiet courage
+<span class="letter">I</span>n every chapter ahead, may you remember that your light is still here
+<span class="letter">C</span>arry yourself with grace, because you have already survived so much
+<span class="letter">A</span>nd never forget: the world is better because someone like you is in it
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.45;
+
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: x,
+      y: y,
+      angle: Math.random() * Math.PI * 2,
+      speed: Math.random() * 5 + 2,
+      radius: Math.random() * 2 + 1,
+      life: 100,
+      color: `hsl(${Math.random() * 360}, 100%, 60%)`
+    });
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, index) => {
+    p.x += Math.cos(p.angle) * p.speed;
+    p.y += Math.sin(p.angle) * p.speed;
+    p.speed *= 0.97;
+    p.life--;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.life / 100;
+    ctx.fill();
+
+    if (p.life <= 0) {
+      particles.splice(index, 1);
+    }
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateFireworks);
+}
+
+setInterval(createFirework, 900);
+animateFireworks();
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
